@@ -80,6 +80,7 @@ When approaches that different fail in the same place, the model isn't the probl
 - **Temporal splits were essential.** Random splits would have leaked future information and produced misleadingly optimistic results.
 - **SMOTE improved recall for the minority classes by over 23%** in Random Forest, at a small cost to overall accuracy. 
 - **XGBoost accuracy plateaued at 54.2% at the 3-day horizon** despite additional hyperparameter tuning and class rebalancing using class weighting, SMOTE and ADASYN.
+- **Predictive performance varied across climate divisions**, but limited overall accuracy constrained further investigation of regional differences.
 - **The ceiling is a data problem.** Better fire incident data, more complete and more balanced across regions, would do more for this task than a better algorithm.
 
 ## 🔭 Future Work
