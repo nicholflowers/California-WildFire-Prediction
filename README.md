@@ -77,7 +77,7 @@ When approaches that different fail in the same place, the model isn't the probl
 - **Temperature and relative humidity** were the strongest predictors across multiple model families.
 - **Predictability decays fast.** XGBoost fell from 54.2% at 3 days to 33.8% at 14. Fire risk further out is substantially harder to capture.
 - **Temporal splits were essential.** Random splits would have leaked future information and produced misleadingly optimistic results.
-- **SMOTE improved recall for the minority classes by over 23%** in Random Forest, at a small cost to overall accuracy. The right trade when the rare class is the one you actually care about.
+- **SMOTE improved recall for the minority classes by over 23%** in Random Forest, at a small cost to overall accuracy. 
 - **XGBoost accuracy plateaued at 54.2% at the 3-day horizon** despite additional hyperparameter tuning and class rebalancing using class weighting, SMOTE and ADASYN.
 - **The ceiling is a data problem.** Better fire incident data, more complete and more balanced across regions, would do more for this task than a better algorithm.
 
