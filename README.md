@@ -41,6 +41,7 @@ The core challenge was that these sources don't naturally align. Fire records ar
 - **Class imbalance is regional, not just binary.** The overall no-fire rate is 64%, a moderate imbalance. The harder problem is that fire prevalence varies nearly **9-fold across climate regions**: 178 examples in Northeast Interior Basins versus 1,562 in San Joaquin Drainage. Sparse regions risk being effectively invisible to the model.
 
 ## 🤖 Models
+
 Five model families were compared using a **temporal 60/20/20 train/validation/test split** to ensure models were trained on earlier observations and evaluated on later ones. Random splitting would expose our models to data beyond the forecast date, introducing information leakage and potentially inflating predictive performance.
 
 | Model | Tuning |
@@ -83,7 +84,7 @@ When approaches that different fail in the same place, the model isn't the probl
 
 ## 🔭 Future Work
 
-- Time-series architectures better suited to temporal dependency (LSTM, Prophet)
+- Explore time-series models (LSTM, Prophet) to better capture temporal dependencies in wildfire occurrence.
 - Additional feature sources: vegetation, terrain, fuel moisture, powerline proximity. These are features published wildfire models rely on that we did not have
 - Resolving the ARIMA evaluation issue
 
