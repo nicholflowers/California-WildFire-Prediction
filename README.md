@@ -69,8 +69,6 @@ Two reference points matter here. **Random guessing** across 8 classes lands at 
 
 Every model cleared random guessing by a wide margin, confirming there is real predictive signal in the data. But the more informative result is what happened at the top: **four architectures with very different inductive biases (a linear model, a neural network and two tree ensembles) all converged near the same ~50% ceiling at the 3-day horizon** and all degraded sharply as the horizon lengthened.  
 
-The similar performance across these model architectures, coupled with the scarcity and regional imbalance of positive fire cases, points to **data limitations as a key constraint on predictive performance**.
-
 **Note:** ARIMA/SARIMAX reported substantially higher accuracy (67.2% / 65.9% / 65.0%) with almost no degradation across horizons. That pattern is inconsistent with every other model and with the underlying difficulty of the task. It pointed to a flaw in that model's evaluation, which the team was unable to resolve before the project deadline. Those results are excluded from the conclusions above.
 
 **Key findings:**
@@ -81,7 +79,8 @@ The similar performance across these model architectures, coupled with the scarc
 - **SMOTE improved recall for the minority classes by over 23%** in Random Forest, at a small cost to overall accuracy. 
 - **XGBoost accuracy plateaued at 54.2% at the 3-day horizon** despite additional hyperparameter tuning and class rebalancing using class weighting, SMOTE and ADASYN.
 - **Predictive performance varied across climate divisions**, but limited overall accuracy constrained further investigation of regional differences.
-- **The ceiling is a data problem.** Better fire incident data, more complete and more balanced across regions, would do more for this task than a better algorithm.
+- **Data limitations were a key constraint on predictive performance.** Similar results across model architectures, coupled with the scarcity and regional imbalance of positive fire cases, highlight the need for more comprehensive and balanced fire incident data.
+
 
 ## 🔭 Future Work
 
