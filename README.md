@@ -67,7 +67,7 @@ Two reference points matter here. **Random guessing** across 8 classes lands at 
 
 *Accuracy. Random guessing over 8 classes = 12.5%.*
 
-Every model cleared random guessing by a wide margin, confirming there is real predictive signal in the data. But the more informative result is what happened at the top: **four architectures with very different inductive biases (a linear model, a neural network and two tree ensembles) all converged near the same ~50% ceiling at the 3-day horizon** and all degraded sharply as the horizon lengthened.  To improve predictive performance, we explored class weighting, SMOTE, ADASYN and additional XGBoost hyperparameter tuning. None of the evaluated configurations surpassed the original tuned model's 3-day test accuracy of 54.23%.
+Every model cleared random guessing by a wide margin, confirming there is real predictive signal in the data. But the more informative result is what happened at the top: **four architectures with very different inductive biases (a linear model, a neural network and two tree ensembles) all converged near the same ~50% ceiling at the 3-day horizon** and all degraded sharply as the horizon lengthened.  
 
 When approaches that different fail in the same place, the model isn't the problem. **The binding constraint is the data**: the available features and the scarcity of positive fire cases, not the choice of algorithm.
 
