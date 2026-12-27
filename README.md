@@ -63,9 +63,11 @@ Two reference points matter here. **Random guessing** across 8 classes lands at 
 | Random Forest | 53.3% | 40.5% | 34.1% |
 | XGBoost | 54.2% | 40.6% | 33.8% |
 
+
+
 *Accuracy. Random guessing over 8 classes = 12.5%.*
 
-Every model cleared random guessing by a wide margin, confirming there is real predictive signal in the data. But the more informative result is what happened at the top: **four architectures with very different inductive biases (a linear model, a neural network and two tree ensembles) all converged near the same ~50% ceiling at the 3-day horizon** and all degraded sharply as the horizon lengthened.
+Every model cleared random guessing by a wide margin, confirming there is real predictive signal in the data. But the more informative result is what happened at the top: **four architectures with very different inductive biases (a linear model, a neural network and two tree ensembles) all converged near the same ~50% ceiling at the 3-day horizon** and all degraded sharply as the horizon lengthened.  To improve predictive performance, we explored class weighting, SMOTE, ADASYN and additional XGBoost hyperparameter tuning. None of the evaluated configurations surpassed the original tuned model's 3-day test accuracy of 54.23%.
 
 When approaches that different fail in the same place, the model isn't the problem. **The binding constraint is the data**: the available features and the scarcity of positive fire cases, not the choice of algorithm.
 
@@ -77,6 +79,7 @@ When approaches that different fail in the same place, the model isn't the probl
 - **Predictability decays fast.** XGBoost fell from 54.2% at 3 days to 33.8% at 14. Fire risk further out is substantially harder to capture.
 - **Temporal splits were essential.** Random splits would have leaked future information and produced misleadingly optimistic results.
 - **SMOTE improved recall for the minority classes by over 23%** in Random Forest, at a small cost to overall accuracy. The right trade when the rare class is the one you actually care about.
+- **XGBoost accuracy plateaued at 54.2% at the 3-day horizon** despite additional hyperparameter tuning and class rebalancing using class weighting, SMOTE and ADASYN.
 - **The ceiling is a data problem.** Better fire incident data, more complete and more balanced across regions, would do more for this task than a better algorithm.
 
 ## 🔭 Future Work
